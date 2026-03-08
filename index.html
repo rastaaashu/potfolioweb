@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RastamanOS — Full Stack Developer Portfolio</title>
+  <meta name="description" content="Interactive OS-style portfolio. Full-stack dev, Web3, ML/AI engineer. Explore projects in a futuristic city simulation.">
+  <meta name="keywords" content="full stack developer, web3, blockchain, machine learning, deep learning, solidity, react, nextjs, python, portfolio">
+  <meta property="og:title" content="RastamanOS Portfolio">
+  <meta property="og:description" content="The world's most interactive developer portfolio. A full OS in your browser.">
+  <meta property="og:image" content="/assets/images/og-preview.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#00d4ff">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xterm-addon-web-links@0.9.0/lib/xterm-addon-web-links.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.9.0/dist/ethers.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js"></script>
+  <!-- Pyodide loaded on demand by ML Playground -->
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/os.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/desktop.css">
+  <link rel="stylesheet" href="assets/css/apps.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rastaman",
+    "jobTitle": "Full Stack Developer & ML Engineer",
+    "url": "https://yourdomain.com",
+    "sameAs": [
+      "https://t.me/blockchainpromax",
+      "https://github.com/yourusername"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- BOOT SCREEN -->
+  <div id="boot-screen">
+    <div class="boot-container">
+      <div class="boot-logo">
+        <span class="boot-logo-text">RastamanOS</span>
+        <span class="boot-version">v1.0</span>
+      </div>
+      <div class="boot-log" id="boot-log"></div>
+      <div class="boot-progress">
+        <div class="boot-progress-bar" id="boot-progress-bar"></div>
+      </div>
+      <div class="boot-skip">Press any key to skip</div>
+    </div>
+  </div>
+
+  <!-- LOCK SCREEN -->
+  <div id="lock-screen" class="hidden">
+    <div class="lock-content">
+      <div class="lock-time" id="lock-time"></div>
+      <div class="lock-date" id="lock-date"></div>
+      <div class="lock-hint">Click or press any key to unlock</div>
+    </div>
+  </div>
+
+  <!-- DESKTOP -->
+  <div id="desktop" class="hidden">
+    <!-- Wallpaper -->
+    <div id="wallpaper"></div>
+    <div id="desktop-particles"></div>
+
+    <!-- Desktop Icons -->
+    <div id="desktop-icons">
+      <div class="desktop-icon" data-app="hire-me" tabindex="0">
+        <div class="icon-img">&#128233;</div>
+        <span>Hire Me</span>
+      </div>
+      <div class="desktop-icon" data-app="terminal" tabindex="0">
+        <div class="icon-img">&#128187;</div>
+        <span>Terminal</span>
+      </div>
+      <div class="desktop-icon" data-app="portfolio" tabindex="0">
+        <div class="icon-img">&#128188;</div>
+        <span>Portfolio</span>
+      </div>
+      <div class="desktop-icon" data-app="projects" tabindex="0">
+        <div class="icon-img">&#128196;</div>
+        <span>Projects</span>
+      </div>
+      <div class="desktop-icon" data-app="file-manager" tabindex="0">
+        <div class="icon-img">&#128193;</div>
+        <span>Files</span>
+      </div>
+      <div class="desktop-icon" data-app="city" tabindex="0">
+        <div class="icon-img">&#127961;</div>
+        <span>RastaCity</span>
+      </div>
+      <div class="desktop-icon" data-app="text-editor" tabindex="0">
+        <div class="icon-img">&#128221;</div>
+        <span>Code Editor</span>
+      </div>
+      <div class="desktop-icon" data-app="calculator" tabindex="0">
+        <div class="icon-img">&#129518;</div>
+        <span>Calculator</span>
+      </div>
+      <div class="desktop-icon" data-app="settings" tabindex="0">
+        <div class="icon-img">&#9881;</div>
+        <span>Settings</span>
+      </div>
+      <div class="desktop-icon" data-app="browser" tabindex="0">
+        <div class="icon-img">&#127760;</div>
+        <span>Browser</span>
+      </div>
+      <div class="desktop-icon" data-app="music-player" tabindex="0">
+        <div class="icon-img">&#127925;</div>
+        <span>Music</span>
+      </div>
+      <div class="desktop-icon" data-app="weather" tabindex="0">
+        <div class="icon-img">&#9925;</div>
+        <span>Weather</span>
+      </div>
+      <div class="desktop-icon" data-app="paint" tabindex="0">
+        <div class="icon-img">&#127912;</div>
+        <span>Paint</span>
+      </div>
+      <div class="desktop-icon" data-app="ai-chat" tabindex="0">
+        <div class="icon-img">&#129302;</div>
+        <span>AI Chat</span>
+      </div>
+      <div class="desktop-icon" data-app="calendar" tabindex="0">
+        <div class="icon-img">&#128197;</div>
+        <span>Calendar</span>
+      </div>
+      <div class="desktop-icon" data-app="snake" tabindex="0">
+        <div class="icon-img">&#128013;</div>
+        <span>Snake</span>
+      </div>
+      <div class="desktop-icon" data-app="system-monitor" tabindex="0">
+        <div class="icon-img">&#128200;</div>
+        <span>Monitor</span>
+      </div>
+      <div class="desktop-icon" data-app="ml-playground" tabindex="0">
+        <div class="icon-img">&#129504;</div>
+        <span>ML Lab</span>
+      </div>
+      <div class="desktop-icon" data-app="blockchain-explorer" tabindex="0">
+        <div class="icon-img">&#9939;</div>
+        <span>Blockchain</span>
+      </div>
+      <div class="desktop-icon" data-app="image-viewer" tabindex="0">
+        <div class="icon-img">&#128444;</div>
+        <span>Images</span>
+      </div>
+      <div class="desktop-icon" data-app="app-store" tabindex="0">
+        <div class="icon-img">&#128722;</div>
+        <span>App Store</span>
+      </div>
+      <div class="desktop-icon" data-app="task-manager" tabindex="0">
+        <div class="icon-img">&#128203;</div>
+        <span>Task Mgr</span>
+      </div>
+    </div>
+
+    <!-- Window Container -->
+    <div id="windows-container"></div>
+
+    <!-- Context Menu -->
+    <div id="context-menu" class="hidden">
+      <div class="context-item" data-action="new-file">New File</div>
+      <div class="context-item" data-action="refresh">Refresh</div>
+      <div class="context-divider"></div>
+      <div class="context-item" data-action="change-wallpaper">Change Wallpaper</div>
+      <div class="context-item" data-action="theme">Theme</div>
+      <div class="context-divider"></div>
+      <div class="context-item" data-action="about">About RastamanOS</div>
+    </div>
+
+    <!-- Start Menu -->
+    <div id="start-menu" class="hidden">
+      <div class="start-header">
+        <div class="start-profile">
+          <div class="start-avatar">R</div>
+          <div class="start-user-info">
+            <div class="start-username">Rastaman</div>
+            <div class="start-title">Full Stack Developer</div>
+          </div>
+        </div>
+        <div class="start-search">
+          <input type="text" id="start-search-input" placeholder="Search apps, files, commands...">
+        </div>
+      </div>
+      <div class="start-apps">
+        <div class="start-section-title">All Apps</div>
+        <div class="start-app-grid" id="start-app-grid"></div>
+      </div>
+      <div class="start-footer">
+        <button class="start-action" data-action="lock"><span>&#128274;</span> Lock</button>
+        <button class="start-action" data-action="settings"><span>&#9881;</span> Settings</button>
+        <button class="start-action" data-action="sleep"><span>&#128164;</span> Sleep</button>
+        <button class="start-action" data-action="restart"><span>&#128260;</span> Restart</button>
+        <button class="start-action" data-action="shutdown"><span>&#9211;</span> Shutdown</button>
+      </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div id="taskbar">
+      <button id="start-button" title="Start Menu">
+        <span class="start-logo">&#9776;</span>
+        <span class="start-text">RastaOS</span>
+      </button>
+      <div id="taskbar-apps"></div>
+      <div id="system-tray">
+        <div class="tray-item" id="tray-bridge" title="PC Bridge: Not Connected">&#128187;</div>
+        <div class="tray-item" id="tray-volume" title="Volume">&#128266;</div>
+        <div class="tray-item" id="tray-wifi" title="Network">&#128246;</div>
+        <div class="tray-item" id="tray-battery" title="Battery">&#128267;</div>
+        <div class="tray-item" id="tray-theme" title="Toggle Theme">&#127769;</div>
+        <div class="tray-item" id="tray-notifications" title="Notifications">&#128276;</div>
+        <div id="taskbar-clock"></div>
+      </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="shortcuts-modal" class="hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content shortcuts-content">
+        <h2>Keyboard Shortcuts</h2>
+        <div class="shortcuts-grid">
+          <div class="shortcut"><kbd>Ctrl+Alt+T</kbd> Open Terminal</div>
+          <div class="shortcut"><kbd>Ctrl+Alt+C</kbd> Open RastaCity</div>
+          <div class="shortcut"><kbd>Ctrl+Alt+P</kbd> Open Portfolio</div>
+          <div class="shortcut"><kbd>Ctrl+Alt+F</kbd> Open File Manager</div>
+          <div class="shortcut"><kbd>Ctrl+Alt+S</kbd> Open Settings</div>
+          <div class="shortcut"><kbd>Win/Meta</kbd> Start Menu</div>
+          <div class="shortcut"><kbd>Win+L</kbd> Lock Screen</div>
+          <div class="shortcut"><kbd>Win+D</kbd> Show Desktop</div>
+          <div class="shortcut"><kbd>Alt+Tab</kbd> Switch Windows</div>
+          <div class="shortcut"><kbd>Ctrl+Shift+T</kbd> Cycle Themes</div>
+          <div class="shortcut"><kbd>F11</kbd> Fullscreen</div>
+          <div class="shortcut"><kbd>?</kbd> This Help</div>
+        </div>
+        <button class="modal-close" onclick="document.getElementById('shortcuts-modal').classList.add('hidden')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="assets/js/portfolio/about.js"></script>
+  <script src="assets/js/portfolio/projects-data.js"></script>
+  <script src="assets/js/portfolio/skills-data.js"></script>
+  <script src="assets/js/portfolio/experience-data.js"></script>
+  <script src="assets/js/portfolio/contact-data.js"></script>
+  <script src="assets/js/core/sound.js"></script>
+  <script src="assets/js/core/filesystem.js"></script>
+  <script src="assets/js/core/notifications.js"></script>
+  <script src="assets/js/core/themes.js"></script>
+  <script src="assets/js/core/context-menu.js"></script>
+  <script src="assets/js/core/kernel.js"></script>
+  <script src="assets/js/core/taskbar.js"></script>
+  <script src="assets/js/core/terminal.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/boot.js"></script>
+  <!-- App scripts loaded lazily by kernel -->
+</body>
+</html>

@@ -1,0 +1,305 @@
+/* ═══════════════════════════════════════════════════════════════
+   RastamanOS — Theme System
+   Complete design tokens per theme · Night mode · Color blind
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Smooth Theme Transitions ──────────────────────────────── */
+html * {
+  transition:
+    background-color 400ms ease,
+    color 400ms ease,
+    border-color 400ms ease,
+    box-shadow 400ms ease;
+}
+
+/* Exclude elements that need instant transitions */
+.os-window.opening *,
+.os-window.closing *,
+.notification.entering *,
+.notification.exiting *,
+.resize-handle,
+[draggable] {
+  transition: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Dark Theme (Default) — Linear/Vercel inspired
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  /* Core Palette */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-window: rgba(18, 18, 30, 0.82);
+  --window-bg-rgb: 18, 18, 30;
+
+  /* Accents */
+  --accent-primary: #00d4ff;
+  --accent-secondary: #00ff88;
+  --accent-tertiary: #ff6b6b;
+  --accent-rgb: 0, 212, 255;
+
+  /* Text */
+  --text-primary: #ededf0;
+  --text-secondary: #7a7a8e;
+  --text-tertiary: #4a4a5a;
+
+  /* Borders & Surfaces */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --surface-active: rgba(255, 255, 255, 0.1);
+
+  /* Effects */
+  --glow: 0 0 20px rgba(0, 212, 255, 0.12);
+  --shadow-window: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-window-focused: 0 16px 56px rgba(0, 0, 0, 0.55);
+
+  /* Component-specific */
+  --taskbar-bg: rgba(8, 8, 14, 0.82);
+  --window-titlebar: rgba(255, 255, 255, 0.03);
+  --start-menu-bg: rgba(14, 14, 22, 0.88);
+  --context-menu-bg: rgba(16, 16, 26, 0.92);
+
+  /* Scrollbar */
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.22);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Matrix Theme — Hacker Green
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="matrix"] {
+  --bg-primary: #000000;
+  --bg-secondary: #060e06;
+  --bg-window: rgba(0, 20, 0, 0.85);
+  --window-bg-rgb: 0, 20, 0;
+
+  --accent-primary: #00ff00;
+  --accent-secondary: #00cc00;
+  --accent-tertiary: #33ff33;
+  --accent-rgb: 0, 255, 0;
+
+  --text-primary: #00ff00;
+  --text-secondary: #008800;
+  --text-tertiary: #004400;
+
+  --border: rgba(0, 255, 0, 0.08);
+  --border-strong: rgba(0, 255, 0, 0.15);
+  --surface-hover: rgba(0, 255, 0, 0.06);
+  --surface-active: rgba(0, 255, 0, 0.1);
+
+  --glow: 0 0 20px rgba(0, 255, 0, 0.15);
+  --shadow-window: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-window-focused: 0 16px 56px rgba(0, 0, 0, 0.65);
+
+  --taskbar-bg: rgba(0, 4, 0, 0.9);
+  --window-titlebar: rgba(0, 255, 0, 0.03);
+  --start-menu-bg: rgba(0, 10, 0, 0.92);
+  --context-menu-bg: rgba(0, 12, 0, 0.94);
+
+  --scrollbar-thumb: rgba(0, 255, 0, 0.12);
+  --scrollbar-thumb-hover: rgba(0, 255, 0, 0.25);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Rasta Theme — Warm Earthy Tones
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="rasta"] {
+  --bg-primary: #080604;
+  --bg-secondary: #120c06;
+  --bg-window: rgba(22, 16, 6, 0.85);
+  --window-bg-rgb: 22, 16, 6;
+
+  --accent-primary: #ff6600;
+  --accent-secondary: #ffdd00;
+  --accent-tertiary: #00aa44;
+  --accent-rgb: 255, 102, 0;
+
+  --text-primary: #f5e8d0;
+  --text-secondary: #b08850;
+  --text-tertiary: #6a5030;
+
+  --border: rgba(255, 140, 0, 0.1);
+  --border-strong: rgba(255, 140, 0, 0.18);
+  --surface-hover: rgba(255, 140, 0, 0.06);
+  --surface-active: rgba(255, 140, 0, 0.12);
+
+  --glow: 0 0 20px rgba(255, 102, 0, 0.15);
+  --shadow-window: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-window-focused: 0 16px 56px rgba(0, 0, 0, 0.6);
+
+  --taskbar-bg: rgba(6, 4, 0, 0.88);
+  --window-titlebar: rgba(255, 140, 0, 0.03);
+  --start-menu-bg: rgba(14, 10, 4, 0.9);
+  --context-menu-bg: rgba(16, 12, 4, 0.94);
+
+  --scrollbar-thumb: rgba(255, 140, 0, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 140, 0, 0.28);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Light Theme — Clean, Vercel-style
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg-primary: #f5f5f7;
+  --bg-secondary: #ffffff;
+  --bg-window: rgba(255, 255, 255, 0.88);
+  --window-bg-rgb: 255, 255, 255;
+
+  --accent-primary: #0066cc;
+  --accent-secondary: #00aa44;
+  --accent-tertiary: #dd3333;
+  --accent-rgb: 0, 102, 204;
+
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --surface-hover: rgba(0, 0, 0, 0.04);
+  --surface-active: rgba(0, 0, 0, 0.07);
+
+  --glow: 0 0 12px rgba(0, 102, 204, 0.08);
+  --shadow-window: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --shadow-window-focused: 0 16px 56px rgba(0, 0, 0, 0.12);
+
+  --taskbar-bg: rgba(255, 255, 255, 0.85);
+  --window-titlebar: rgba(0, 0, 0, 0.02);
+  --start-menu-bg: rgba(255, 255, 255, 0.92);
+  --context-menu-bg: rgba(255, 255, 255, 0.95);
+
+  --scrollbar-thumb: rgba(0, 0, 0, 0.12);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.22);
+}
+
+/* Light theme overrides for text colors */
+[data-theme="light"] .desktop-icon span {
+  color: #1a1a1a;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] ::selection {
+  background: rgba(0, 102, 204, 0.25);
+  color: #000;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Cyberpunk Theme — Neon Purple/Pink
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="cyberpunk"] {
+  --bg-primary: #08001a;
+  --bg-secondary: #120028;
+  --bg-window: rgba(24, 0, 48, 0.85);
+  --window-bg-rgb: 24, 0, 48;
+
+  --accent-primary: #ff00ff;
+  --accent-secondary: #ffff00;
+  --accent-tertiary: #00ffff;
+  --accent-rgb: 255, 0, 255;
+
+  --text-primary: #f0e0ff;
+  --text-secondary: #aa77dd;
+  --text-tertiary: #664499;
+
+  --border: rgba(255, 0, 255, 0.1);
+  --border-strong: rgba(255, 0, 255, 0.18);
+  --surface-hover: rgba(255, 0, 255, 0.06);
+  --surface-active: rgba(255, 0, 255, 0.12);
+
+  --glow: 0 0 25px rgba(255, 0, 255, 0.18);
+  --shadow-window: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-window-focused: 0 16px 56px rgba(0, 0, 0, 0.65);
+
+  --taskbar-bg: rgba(6, 0, 14, 0.88);
+  --window-titlebar: rgba(255, 0, 255, 0.03);
+  --start-menu-bg: rgba(10, 0, 20, 0.92);
+  --context-menu-bg: rgba(12, 0, 24, 0.94);
+
+  --scrollbar-thumb: rgba(255, 0, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 0, 255, 0.28);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Night Mode Filter
+   ═══════════════════════════════════════════════════════════════ */
+html.night-mode {
+  filter: sepia(0.3) hue-rotate(-10deg) brightness(0.92);
+}
+
+html.night-mode #boot-screen,
+html.night-mode #lock-screen {
+  filter: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Color Blind Filters (applied via SVG filter reference)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Protanopia (red-blind) */
+html.cb-protanopia {
+  filter: url('#protanopia-filter');
+}
+
+/* Deuteranopia (green-blind) */
+html.cb-deuteranopia {
+  filter: url('#deuteranopia-filter');
+}
+
+/* Tritanopia (blue-blind) */
+html.cb-tritanopia {
+  filter: url('#tritanopia-filter');
+}
+
+/* High contrast mode */
+html.high-contrast {
+  --border: rgba(255, 255, 255, 0.3);
+  --border-strong: rgba(255, 255, 255, 0.5);
+  --text-secondary: #b0b0c0;
+  --text-tertiary: #808090;
+  filter: contrast(1.15);
+}
+
+[data-theme="light"].high-contrast {
+  --border: rgba(0, 0, 0, 0.25);
+  --border-strong: rgba(0, 0, 0, 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SVG Filter Definitions (inject into HTML)
+   Place this SVG at the top of the document body:
+
+   <svg style="position:absolute;width:0;height:0">
+     <defs>
+       <filter id="protanopia-filter">
+         <feColorMatrix type="matrix" values="
+           0.567, 0.433, 0,     0, 0
+           0.558, 0.442, 0,     0, 0
+           0,     0.242, 0.758, 0, 0
+           0,     0,     0,     1, 0"/>
+       </filter>
+       <filter id="deuteranopia-filter">
+         <feColorMatrix type="matrix" values="
+           0.625, 0.375, 0,   0, 0
+           0.7,   0.3,   0,   0, 0
+           0,     0.3,   0.7, 0, 0
+           0,     0,     0,   1, 0"/>
+       </filter>
+       <filter id="tritanopia-filter">
+         <feColorMatrix type="matrix" values="
+           0.95, 0.05,  0,    0, 0
+           0,    0.433, 0.567, 0, 0
+           0,    0.475, 0.525, 0, 0
+           0,    0,     0,     1, 0"/>
+       </filter>
+     </defs>
+   </svg>
+   ═══════════════════════════════════════════════════════════════ */

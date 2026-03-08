@@ -1,0 +1,426 @@
+/* ═══════════════════════════════════════════════════════════════
+   RastamanOS — GPU-Accelerated Animations
+   transform + opacity only · Production Quality
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Window: Opening ───────────────────────────────────────── */
+.os-window.opening {
+  animation: windowOpen 200ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes windowOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Window: Closing ───────────────────────────────────────── */
+.os-window.closing {
+  animation: windowClose 150ms ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes windowClose {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+/* ── Window: Minimizing ────────────────────────────────────── */
+.os-window.minimizing {
+  animation: windowMinimize 280ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes windowMinimize {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3) translateY(100vh);
+  }
+}
+
+/* ── Window: Restoring from minimize ───────────────────────── */
+.os-window.restoring {
+  animation: windowRestore 250ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes windowRestore {
+  from {
+    opacity: 0;
+    transform: scale(0.3) translateY(100vh);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Window: Maximizing ────────────────────────────────────── */
+.os-window.maximizing {
+  transition: top 250ms ease-out,
+              left 250ms ease-out,
+              width 250ms ease-out,
+              height 250ms ease-out,
+              border-radius 250ms ease-out;
+}
+
+/* ── Window: Snapping ──────────────────────────────────────── */
+.os-window.snapping {
+  transition: top 200ms ease-out,
+              left 200ms ease-out,
+              width 200ms ease-out,
+              height 200ms ease-out,
+              border-radius 200ms ease-out;
+}
+
+/* ── Notification: Enter ───────────────────────────────────── */
+.notification.entering {
+  animation: notifEnter 280ms cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+}
+
+@keyframes notifEnter {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Notification: Exit ────────────────────────────────────── */
+.notification.exiting {
+  animation: notifExit 200ms ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes notifExit {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+}
+
+/* ── Start Menu: Open ──────────────────────────────────────── */
+#start-menu {
+  animation: startMenuOpen 200ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+@keyframes startMenuOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Context Menu: Open ────────────────────────────────────── */
+#context-menu {
+  animation: contextMenuOpen 120ms cubic-bezier(0.2, 0, 0.13, 1.5);
+}
+
+@keyframes contextMenuOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Desktop Icon: Double-click Bounce ─────────────────────── */
+.desktop-icon.bounce {
+  animation: iconBounce 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes iconBounce {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.2); }
+  70%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* ── Lock Screen: Unlock ───────────────────────────────────── */
+#lock-screen.unlocking {
+  animation: lockUnlock 450ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes lockUnlock {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+/* ── Typing Cursor Blink ───────────────────────────────────── */
+@keyframes typingCursor {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+.typing-cursor {
+  border-right: 2px solid var(--accent-primary);
+  animation: typingCursor 800ms step-end infinite;
+  padding-right: 2px;
+}
+
+/* ── Skeleton Loading Shimmer ──────────────────────────────── */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-sm);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ── Glow Pulse ────────────────────────────────────────────── */
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* ── Number Counting ───────────────────────────────────────── */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.count-animate {
+  animation: countUp 400ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ── Spring Physics Utilities ──────────────────────────────── */
+.spring-in {
+  animation: springIn 400ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes springIn {
+  0%   { opacity: 0; transform: scale(0.8); }
+  60%  { transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.spring-out {
+  animation: springOut 250ms cubic-bezier(0.6, -0.28, 0.74, 0.05) forwards;
+}
+
+@keyframes springOut {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.85); }
+}
+
+.spring-bounce {
+  animation: springBounce 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes springBounce {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.1); }
+  60%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+/* ── Fade Utilities ────────────────────────────────────────── */
+.fade-in {
+  animation: fadeIn 250ms ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.fade-out {
+  animation: fadeOut 200ms ease forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.fade-in-up {
+  animation: fadeInUp 300ms cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-down {
+  animation: fadeInDown 300ms cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-out-up {
+  animation: fadeOutUp 200ms ease-in forwards;
+}
+
+@keyframes fadeOutUp {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-12px); }
+}
+
+.fade-out-down {
+  animation: fadeOutDown 200ms ease-in forwards;
+}
+
+@keyframes fadeOutDown {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(12px); }
+}
+
+/* ── Slide Utilities ───────────────────────────────────────── */
+.slide-up {
+  animation: slideUp 300ms cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide-down {
+  animation: slideDown 300ms cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide-left {
+  animation: slideLeft 300ms cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.slide-right {
+  animation: slideRight 300ms cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Matrix Rain (terminal effect) ─────────────────────────── */
+@keyframes matrixFall {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ── Boot Gradient Shift ───────────────────────────────────── */
+@keyframes bootGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ── Blink (boot skip hint) ────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.2; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Accessibility — Reduced Motion
+   ═══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .os-window.opening,
+  .os-window.closing,
+  .os-window.minimizing,
+  .os-window.restoring,
+  .notification.entering,
+  .notification.exiting,
+  #lock-screen.unlocking {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .os-window.maximizing,
+  .os-window.snapping {
+    transition: none !important;
+  }
+
+  .skeleton::after {
+    animation: none !important;
+  }
+
+  .typing-cursor {
+    animation: none !important;
+    border-right-color: var(--accent-primary);
+  }
+}
