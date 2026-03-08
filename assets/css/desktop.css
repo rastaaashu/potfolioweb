@@ -951,18 +951,18 @@
   }
 
   .window-controls {
-    gap: 4px;
+    gap: 10px;
   }
 
   .window-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
+    width: 18px;
+    height: 18px;
   }
 
   .window-btn svg {
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
+    opacity: 1 !important;
   }
 
   /* Simplified taskbar */

@@ -378,63 +378,70 @@ html {
 /* ── Window Controls ───────────────────────────────────────── */
 .window-controls {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
   margin-left: auto;
 }
 
 .window-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
   border: none;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.04);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
-  color: var(--text-secondary);
-  font-size: var(--font-xs);
+  transition: transform var(--transition-fast), filter var(--transition-fast);
+  padding: 0;
   line-height: 1;
 }
 
 .window-btn svg {
   flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  width: 8px;
+  height: 8px;
+}
+
+.window-controls:hover .window-btn svg {
+  opacity: 1;
 }
 
 .window-btn:hover {
-  opacity: 1;
-  transform: scale(1.1);
+  transform: scale(1.15);
 }
 
 .window-btn:active {
-  transform: scale(0.92);
+  transform: scale(0.9);
 }
+
+/* Solid colored dots (macOS style) */
+.window-btn-close {
+  background: #ff5f57;
+}
+.window-btn-close svg { color: #820000; }
 
 .window-btn-minimize {
-  background: rgba(255, 189, 46, 0.06);
+  background: #ffbd2e;
 }
-.window-btn-minimize:hover {
-  background: rgba(255, 189, 46, 0.2);
-  color: #ffbd2e;
-}
+.window-btn-minimize svg { color: #6b4e00; }
 
 .window-btn-maximize {
-  background: rgba(39, 201, 63, 0.06);
+  background: #27c93f;
 }
-.window-btn-maximize:hover {
-  background: rgba(39, 201, 63, 0.2);
-  color: #27c93f;
-}
+.window-btn-maximize svg { color: #0a5e14; }
 
-.window-btn-close {
-  background: rgba(255, 95, 87, 0.06);
-}
-.window-btn-close:hover {
-  background: rgba(255, 95, 87, 0.25);
-  color: #ff5f57;
-}
+/* Unfocused window: dim the dots */
+.os-window:not(.focused) .window-btn-close { background: #665350; }
+.os-window:not(.focused) .window-btn-minimize { background: #665e4d; }
+.os-window:not(.focused) .window-btn-maximize { background: #4d6650; }
+.os-window:not(.focused) .window-btn svg { opacity: 0; }
+.os-window:not(.focused) .window-controls:hover .window-btn-close { background: #ff5f57; }
+.os-window:not(.focused) .window-controls:hover .window-btn-minimize { background: #ffbd2e; }
+.os-window:not(.focused) .window-controls:hover .window-btn-maximize { background: #27c93f; }
+.os-window:not(.focused) .window-controls:hover .window-btn svg { opacity: 1; }
 
 /* ── Window Body ───────────────────────────────────────────── */
 .window-body {

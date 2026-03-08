@@ -38,9 +38,9 @@ AppRegistry['city'] = {
         return Promise.resolve();
       }
       const scripts = [
-        'assets/js/apps/city/buildings-data.js',
-        'assets/js/apps/city/navigation.js',
-        'assets/js/apps/city/city-engine.js'
+        'city/buildings-data.js',
+        'city/navigation.js',
+        'city/city-engine.js'
       ];
       return scripts.reduce((chain, src) => {
         return chain.then(() => new Promise((resolve, reject) => {
@@ -60,17 +60,22 @@ AppRegistry['city'] = {
     };
 
     loadScripts().then(() => {
-      // Initialize engine and navigation
+      // Initialize engine (it handles CityNavigation internally)
       CityEngine.init(canvasContainer);
-      CityNavigation.init(CityEngine.camera, CityEngine.renderer, CityEngine.scene);
 
-      // Populate districts dropdown
+      // Populate districts dropdown from CITY_BUILDINGS data
       const districtSelect = controls.querySelector('[data-action="district"]');
-      if (typeof CityBuildingsData !== 'undefined' && CityBuildingsData.districts) {
-        CityBuildingsData.districts.forEach(d => {
+      if (typeof CITY_BUILDINGS !== 'undefined') {
+        const districts = new Map();
+        CITY_BUILDINGS.forEach(b => {
+          if (b.district && !districts.has(b.district)) {
+            districts.set(b.district, b.district.replace(/_/g, ' '));
+          }
+        });
+        districts.forEach((label, id) => {
           const opt = document.createElement('option');
-          opt.value = d.id;
-          opt.textContent = d.name;
+          opt.value = id;
+          opt.textContent = label;
           districtSelect.appendChild(opt);
         });
       }
@@ -117,7 +122,7 @@ AppRegistry['city'] = {
         infoPanel.style.display = 'flex';
       };
 
-      CityEngine.onBuildingClick = onBuildingClick;
+      CityEngine.onBuildingClick(onBuildingClick);
 
       // Close info panel
       const closeBtn = infoPanel.querySelector('.city-info-close');
@@ -139,11 +144,11 @@ AppRegistry['city'] = {
       controls.addEventListener('click', onControlClick);
       this._listeners.push({ el: controls, evt: 'click', fn: onControlClick });
 
-      // District filter
+      // District filter (visual highlight only - engine doesn't support full filter)
       const onDistrictChange = (e) => {
-        if (e.target.dataset.action === 'district') {
-          CityEngine.filterDistrict(e.target.value);
-        }
+        if (e.target.dataset.action !== 'district') return;
+        // No engine filter available yet - just log for now
+        console.log('[CityApp] District filter:', e.target.value);
       };
       controls.addEventListener('change', onDistrictChange);
       this._listeners.push({ el: controls, evt: 'change', fn: onDistrictChange });

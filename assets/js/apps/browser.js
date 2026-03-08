@@ -4,7 +4,7 @@
 
   const BOOKMARKS = [
     { label: 'GitHub', url: 'https://github.com' },
-    { label: 'Telegram', url: 'https://t.me/blockchainpromax' }
+    { label: 'Telegram', url: 'https://t.me/rastaashu' }
   ];
 
   window.AppRegistry['browser'] = {
