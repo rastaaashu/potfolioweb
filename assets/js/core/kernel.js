@@ -708,6 +708,9 @@ const Kernel = (() => {
 
     w.minimized = true;
 
+    // Kill any existing animation on this window
+    gsap.killTweensOf(w.el);
+
     // Try to animate towards the taskbar button
     const btn = document.getElementById(`taskbar-${winId}`);
     let targetX = _viewportW() / 2;
@@ -725,6 +728,7 @@ const Kernel = (() => {
     // Store the transform values before animating
     const currentTransform = gsap.getProperty(w.el, 'x') || 0;
     const currentTransformY = gsap.getProperty(w.el, 'y') || 0;
+    w._savedTransform = { x: currentTransform, y: currentTransformY };
 
     gsap.to(w.el, {
       x: currentTransform + (targetX - currentX),
@@ -734,9 +738,12 @@ const Kernel = (() => {
       duration: 0.25,
       ease: 'power3.in',
       onComplete: () => {
-        w.el.style.display = 'none';
-        // Reset transform for when we restore
-        gsap.set(w.el, { x: currentTransform, y: currentTransformY, scale: 1, opacity: 1 });
+        // Only hide if still minimized (user may have clicked restore during animation)
+        if (w.minimized) {
+          w.el.style.display = 'none';
+          // Reset transform for when we restore
+          gsap.set(w.el, { x: currentTransform, y: currentTransformY, scale: 1, opacity: 1 });
+        }
       }
     });
 
@@ -748,7 +755,16 @@ const Kernel = (() => {
     const w = _state.windows[winId];
     if (!w) return;
 
+    // Kill any in-progress minimize animation
+    gsap.killTweensOf(w.el);
+
     w.minimized = false;
+
+    // Restore saved transform position if available
+    if (w._savedTransform) {
+      gsap.set(w.el, { x: w._savedTransform.x, y: w._savedTransform.y, scale: 1, opacity: 1 });
+    }
+
     w.el.style.display = '';
 
     gsap.fromTo(w.el,

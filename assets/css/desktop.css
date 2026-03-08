@@ -347,6 +347,7 @@
     inset 0 0.5px 0 rgba(255, 255, 255, 0.06);
   z-index: var(--z-menu);
   display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
 
@@ -361,6 +362,7 @@
 .start-header {
   padding: var(--space-4);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
 }
 
 .start-profile {
@@ -424,6 +426,7 @@
   flex: 1;
   overflow-y: auto;
   padding: var(--space-3);
+  min-height: 0;
 }
 
 .start-section-title {
@@ -438,7 +441,7 @@
 
 .start-app-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: var(--space-1);
 }
 
@@ -506,9 +509,11 @@
 /* Footer / Power */
 .start-footer {
   display: flex;
+  flex-wrap: wrap;
   padding: var(--space-3) var(--space-3);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   gap: var(--space-1);
+  flex-shrink: 0;
 }
 
 .start-action {
