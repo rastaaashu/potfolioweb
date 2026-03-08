@@ -68,7 +68,7 @@
       <div class="boot-progress">
         <div class="boot-progress-bar" id="boot-progress-bar"></div>
       </div>
-      <div class="boot-skip">Press any key to skip</div>
+      <div class="boot-skip"><span class="desktop-only">Press any key to skip</span><span class="mobile-only">Tap to skip</span></div>
     </div>
   </div>
 
@@ -77,7 +77,7 @@
     <div class="lock-content">
       <div class="lock-time" id="lock-time"></div>
       <div class="lock-date" id="lock-date"></div>
-      <div class="lock-hint">Click or press any key to unlock</div>
+      <div class="lock-hint"><span class="desktop-only">Click or press any key to unlock</span><span class="mobile-only">Tap to unlock</span></div>
     </div>
   </div>
 
@@ -204,7 +204,7 @@
           </div>
         </div>
         <div class="start-search">
-          <input type="text" id="start-search-input" placeholder="Search apps, files, commands...">
+          <input type="search" id="start-search-input" placeholder="Search apps, files, commands..." inputmode="search" autocomplete="off">
         </div>
       </div>
       <div class="start-apps">

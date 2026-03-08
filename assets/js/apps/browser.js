@@ -17,7 +17,7 @@
             <button class="browser-nav-btn" data-action="back" title="Back">&#9664;</button>
             <button class="browser-nav-btn" data-action="forward" title="Forward">&#9654;</button>
             <button class="browser-nav-btn" data-action="refresh" title="Refresh">&#8635;</button>
-            <input class="browser-url" type="text" placeholder="Enter URL..." value="about:blank" />
+            <input class="browser-url" type="url" inputmode="url" placeholder="Enter URL..." value="about:blank" />
           </div>
           <div class="browser-bookmarks">
             ${BOOKMARKS.map(b => `<button class="browser-bookmark-btn" data-url="${b.url}">${b.label}</button>`).join('')}

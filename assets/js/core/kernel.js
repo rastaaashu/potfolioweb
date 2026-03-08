@@ -1848,20 +1848,33 @@ const Kernel = (() => {
   }
 
   // ─── Desktop Icons ───────────────────────────────────────────────────
+  function _isMobile() {
+    return 'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth <= 768;
+  }
+
   function _setupDesktopIcons() {
     document.querySelectorAll('.desktop-icon').forEach(icon => {
-      let clicks = 0;
-      icon.addEventListener('click', () => {
-        clicks++;
-        if (clicks === 1) {
-          setTimeout(() => { clicks = 0; }, 400);
-        }
-        if (clicks >= 2) {
-          clicks = 0;
+      if (_isMobile()) {
+        // Single tap on mobile
+        icon.addEventListener('click', () => {
           const appId = icon.dataset.app;
           if (appId) openApp(appId);
-        }
-      });
+        });
+      } else {
+        // Double-click on desktop
+        let clicks = 0;
+        icon.addEventListener('click', () => {
+          clicks++;
+          if (clicks === 1) {
+            setTimeout(() => { clicks = 0; }, 400);
+          }
+          if (clicks >= 2) {
+            clicks = 0;
+            const appId = icon.dataset.app;
+            if (appId) openApp(appId);
+          }
+        });
+      }
     });
   }
 

@@ -50,6 +50,21 @@
         fitAddon.fit();
       } catch (_) { /* container may not be sized yet */ }
 
+      // Mobile: ensure xterm's hidden textarea gets focus on tap for keyboard
+      const isMobile = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      if (isMobile) {
+        container.addEventListener('touchstart', () => {
+          const textarea = container.querySelector('.xterm-helper-textarea');
+          if (textarea) {
+            textarea.setAttribute('inputmode', 'text');
+            textarea.style.fontSize = '16px'; // prevent iOS zoom
+            textarea.focus();
+          } else {
+            term.focus();
+          }
+        });
+      }
+
       // Instance state
       const state = {
         term,

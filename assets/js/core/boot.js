@@ -36,7 +36,7 @@ const Boot = {
     bootScreen.style.display = 'flex';
     bootScreen.style.opacity = '1';
 
-    // Skip on keypress
+    // Skip on keypress or tap
     this._skipped = false;
     this._skipHandler = () => {
       if (!this._skipped) {
@@ -45,6 +45,8 @@ const Boot = {
       }
     };
     document.addEventListener('keydown', this._skipHandler, { once: true });
+    document.addEventListener('touchstart', this._skipHandler, { once: true });
+    bootScreen.addEventListener('click', this._skipHandler, { once: true });
 
     // ── Phase 1: BIOS Screen (0.5s) ───
     bootLog.innerHTML = '';
@@ -163,9 +165,12 @@ const Boot = {
 
   // ── After Boot: Wizard or Login ──────────────────────────
   async _afterBoot() {
-    // Remove skip handler
+    // Remove skip handlers
     if (this._skipHandler) {
       document.removeEventListener('keydown', this._skipHandler);
+      document.removeEventListener('touchstart', this._skipHandler);
+      const bootScreen = document.getElementById('boot-screen');
+      if (bootScreen) bootScreen.removeEventListener('click', this._skipHandler);
       this._skipHandler = null;
     }
 
@@ -247,9 +252,11 @@ const Boot = {
     setTimeout(() => {
       const name = user ? (user.displayName || user.username) : 'Visitor';
       const isGuest = user && user.isGuest;
+      const isMobile = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth <= 768;
       NotificationSystem.success(
         `Welcome, ${name}!`,
         isGuest ? 'You\'re in guest mode. Data won\'t be saved.' :
+        isMobile ? 'Tap icons to open apps. Try the Start Menu!' :
         'Double-click icons or use terminal. Press ? for shortcuts.'
       );
     }, 1200);
@@ -335,13 +342,13 @@ const Boot = {
       <div class="hints-card">
         <h2>Quick Guide</h2>
         <ul class="hints-list">
-          <li><span class="hint-icon">🖱️</span><span><strong>Double-click</strong> desktop icons to open apps</span></li>
-          <li><span class="hint-icon">🪟</span><span>Drag <strong>title bars</strong> to move windows. Use <span style="color:#ffbd2e">─</span> <span style="color:#27c93f">□</span> <span style="color:#ff5f57">✕</span> buttons to minimize, maximize, and close</span></li>
-          <li><span class="hint-icon">📌</span><span>Click apps in the <strong>taskbar</strong> at the bottom to switch between open windows</span></li>
-          <li><span class="hint-icon">☰</span><span>Click <strong>RastaOS</strong> (bottom-left) for the start menu with all apps</span></li>
+          <li><span class="hint-icon">🖱️</span><span><span class="desktop-only"><strong>Double-click</strong> desktop icons to open apps</span><span class="mobile-only"><strong>Tap</strong> desktop icons to open apps</span></span></li>
+          <li><span class="hint-icon">🪟</span><span>Use <span style="color:#ffbd2e">─</span> <span style="color:#27c93f">□</span> <span style="color:#ff5f57">✕</span> buttons to minimize, maximize, and close windows</span></li>
+          <li><span class="hint-icon">📌</span><span>Tap apps in the <strong>taskbar</strong> at the bottom to switch between open windows</span></li>
+          <li><span class="hint-icon">☰</span><span>Tap <strong>RastaOS</strong> (bottom-left) for the start menu with all apps</span></li>
           <li><span class="hint-icon">💬</span><span>Open <strong>Hire Me</strong> to get in touch, or try the <strong>Terminal</strong> for a hacker experience</span></li>
-          <li><span class="hint-icon">⌨️</span><span>Press <span class="hint-key">?</span> for keyboard shortcuts. <span class="hint-key">Ctrl+Alt+T</span> opens terminal</span></li>
-          <li><span class="hint-icon">🎨</span><span>Click the <strong>moon icon</strong> in the system tray to cycle themes</span></li>
+          <li class="desktop-only"><span class="hint-icon">⌨️</span><span>Press <span class="hint-key">?</span> for keyboard shortcuts. <span class="hint-key">Ctrl+Alt+T</span> opens terminal</span></li>
+          <li><span class="hint-icon">🎨</span><span>Tap the <strong>moon icon</strong> in the system tray to cycle themes</span></li>
         </ul>
         <button class="hints-dismiss" id="hints-dismiss-btn">Got it, let me explore!</button>
       </div>
@@ -455,7 +462,7 @@ const Boot = {
         <span class="zzz-2" style="position:relative;display:inline-block;font-size:3rem">z</span>
         <span class="zzz-3" style="position:relative;display:inline-block;font-size:2rem">z</span>
       </div>
-      <div style="color:#444;font-size:0.9rem">Move mouse or press any key to wake</div>
+      <div style="color:#444;font-size:0.9rem"><span class="desktop-only">Move mouse or press any key to wake</span><span class="mobile-only">Tap to wake</span></div>
     `;
     document.body.appendChild(overlay);
     this._sleepOverlay = overlay;
@@ -510,7 +517,7 @@ const Boot = {
       <div style="font-size:1.1rem;color:#888;margin:10px 0 40px">
         ${now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
       </div>
-      <div style="color:#555;font-size:0.9rem">Click or press any key to unlock</div>
+      <div style="color:#555;font-size:0.9rem"><span class="desktop-only">Click or press any key to unlock</span><span class="mobile-only">Tap to unlock</span></div>
     `;
     overlay.innerHTML = '';
     overlay.appendChild(lockContent);
